@@ -14,6 +14,7 @@ title: "ADR 0007: Deployment, CI/CD & Hosting"
 * [approved](/docs/plans/architecture-session-notes#deploy-ops) 2026-07-27 — CI/CD tooling only
 * ~~resolved 2026-09-25 — hosting target confirmed: Render (all four services)~~ **corrected 2026-09-27** — that entry was wrong for two of the four. Actual split: **Render** for mobile-backend and web-backend; **Vercel** for web-app and chatbot. Confirmed directly with the team (chatbot has no Render config of any kind — no `render.yaml`, nothing — and its GitHub Environments/deployment history are Vercel's own Preview/Production, not Render's).
 * ~~[pending](/docs/plans/architecture-session-notes#open-items) — hosting target for the chatbot service (and possibly the existing Go/Kotlin backends)~~ superseded by the entries above.
+* **updated 2026-11-29** — mobile-backend (Go), web-backend (Kotlin) and the chatbot are merged into **backend-hub**, on **Vercel** ([#257](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/257)). Render is no longer used; the old services are being shut down in [#267](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/267). Two services remain on Vercel: web-app and backend-hub.
 
 ## Referenced Use Case(s)
 

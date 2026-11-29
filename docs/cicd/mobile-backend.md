@@ -4,6 +4,10 @@ title: mobile-backend
 
 # mobile-backend CI/CD
 
+:::caution[Retired]
+mobile-backend has been replaced by **backend-hub** ([Cocoa-CUSAR-dev/backend-hub](https://github.com/Cocoa-CUSAR-dev/backend-hub), on Vercel): its endpoints and their CI live there now, and nothing calls this service any more ([#257](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/257), [#267](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/267)). This page describes the service as it was handed over, for reference.
+:::
+
 Stack: Go (Gin), go.mod-based module. Workflows live in `mobile-backend/.github/workflows/`.
 
 ## CI (`ci.yml`)

@@ -4,6 +4,10 @@ sidebar_position: 2
 
 # Web Backend (Kotlin)
 
+:::caution[Retired]
+The Kotlin web backend has been replaced by **backend-hub** ([Cocoa-CUSAR-dev/backend-hub](https://github.com/Cocoa-CUSAR-dev/backend-hub), on Vercel): all of its endpoints live there now, and nothing calls this service any more ([#257](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/257), [#267](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/267)). This page describes the service as it was handed over, for reference.
+:::
+
 **Location:** `cocoa_project_transfer/backend-web-transfer-2026-06-16/` · **Stack:** Kotlin, Spring Boot, jOOQ, JWT · **Serves:** the researcher web app
 
 ## Project structure

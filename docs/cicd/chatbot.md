@@ -4,6 +4,10 @@ title: chatbot
 
 # chatbot CI/CD
 
+:::caution[Retired]
+The standalone chatbot repo has been replaced by **backend-hub** ([Cocoa-CUSAR-dev/backend-hub](https://github.com/Cocoa-CUSAR-dev/backend-hub), on Vercel): the LINE webhook, LIFF and reminders live there now, and nothing calls this service any more ([#257](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/257), [#267](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/267)). This page describes the service as it was handed over, for reference.
+:::
+
 Stack: Python (LINE chatbot service). Workflow lives in `chatbot/.github/workflows/`. **No `cd.yml` exists in this repo** — only CI is defined.
 
 ## CI (`ci.yml`)
