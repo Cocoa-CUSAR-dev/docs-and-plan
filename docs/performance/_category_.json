@@ -1,0 +1,9 @@
+{
+  "label": "Performance",
+  "position": 10,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "description": "Measured speed of the apps: what was run, the numbers, and what to fix."
+  }
+}
