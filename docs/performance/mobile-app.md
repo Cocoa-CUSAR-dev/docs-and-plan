@@ -12,9 +12,9 @@ For [docs-and-plan#339](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/
 - **On a laptop the app draws its first screen at 0.5 s and has drawn everything by about 2 s** (Speed Index 2.0–2.1 s).
 - **On a phone over slow 4G the first screen takes about 8.4 s**, and the numbers barely move between runs (8.1–9.0 s, apart from one outlier run). Every page is the same app, so each one downloads the same **3.6 MB in 25 requests** (3.3 MB for the LIFF link page) before it can draw. On the phone profile the first paint and the finished drawing come together (FCP = Speed Index), so no text or image is painted before the app draws.
 - **About three quarters of the download is two files**: `canvaskit.wasm` (1.5 MB, Flutter's drawing engine) and `main.dart.js` (1.26 MB compressed, about 4.4 MB unpacked).
-- **Two smaller things are easy to trim**: `maplibre-gl.js` (207 KB, from unpkg) loads on every page although only the farm and plot forms show a map, and `bg.png` is 293 KB.
+- **Two smaller things are easy to trim**: `maplibre-gl.js` (207 KB, from unpkg) loads on every page although only the register forms (farm, plot, hub, processing station and the dynamic forms) show a map, and `bg.png` is 293 KB.
 - **Lighthouse cannot score this app.** Flutter draws on a canvas, so the browser reports no Largest Contentful Paint (`NO_LCP`), and Lighthouse cannot compute LCP, TBT, TTI or the performance score. The tables below use FCP, Speed Index, CLS and download size instead.
-- **Not measured yet**: the pages behind login (home, task form, farm and plot forms with the map, the guided tour) and the native app.
+- **Not measured yet**: the pages behind login (home, task form, the register forms with the map, the guided tour) and the native app.
 
 ## How it was measured
 
@@ -73,13 +73,13 @@ The login page, one phone run, sizes after compression:
 
 - **A phone waits for the download.** `canvaskit.wasm` and `main.dart.js` are 2.8 MB of the 3.6 MB, and on the simulated slow 4G the app cannot draw until both have arrived and run. A laptop gets the same files in a fraction of a second.
 - **Every page costs the same**, because it is one app: the first visit pays for the whole thing, whichever page it opens on. A repeat visit is not measured here (Lighthouse starts each run with an empty cache).
-- **Two files serve only some screens**: the map library (farm and plot forms) and the background image (not the LIFF link page).
+- **Two files serve only some screens**: the map library (the farm, plot, hub, processing station and dynamic register forms) and the background image (not the LIFF link page).
 
 ## Follow-ups to open if the team agrees
 
-These are ideas from the numbers above; none is an issue yet and none has been tried.
+These are ideas from the numbers above; none has been tried, and only the first has an issue so far.
 
-1. Load `maplibre-gl.js` only on the screens that show a map (207 KB less on every other page).
+1. Load `maplibre-gl.js` only on the screens that show a map (207 KB less on every other page). Tracked in [#377](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/377).
 2. Shrink `bg.png` (293 KB).
 3. Look at what a farmer sees during the first 8 seconds on a slow phone (a loading screen or a blank page), and at the Flutter web build options for a smaller first download.
 4. Measure the pages behind login, and the native app on real phones ([#330](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/330)).
@@ -91,4 +91,4 @@ These are ideas from the numbers above; none is an issue yet and none has been t
 - **Simulated, not a real phone.** Lighthouse models slow 4G and a slower CPU on one computer. A low-end Android phone will differ, in either direction.
 - **The web build is not the native app.** Farmers use the Android and iOS app; these numbers describe the version in a browser, which is also what the LINE link opens.
 - **Flutter draws on a canvas**, so LCP, TBT and INP cannot be measured with Lighthouse here, and the numbers are not comparable with the Next.js pages in [the web app report](./web-app.md). Frame times and jank need Flutter DevTools on a device.
-- **Only pages that need no login.** The home page, task forms and farm and plot forms were not measured: that needs a real account on the live backend.
+- **Only pages that need no login.** The home page, the task forms and the register forms with a map (farm, plot, hub, processing station) were not measured: that needs a real account on the live backend.
