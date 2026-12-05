@@ -40,6 +40,10 @@ flowchart LR
 
 Two separate backends talk to **one shared PostgreSQL database**. This makes the database the real contract between teams — which is why the [Database Review](/docs/database/db-review) and [Critical Issues](/docs/critical-issues) pages matter so much.
 
+:::note[Since November 2026]
+This diagram shows the system as it was handed over. The Go and Kotlin backends have been merged into one backend, [backend-hub](https://github.com/Cocoa-CUSAR-dev/backend-hub), and are retired. See the [Architecture Overview](/docs/architecture/overview) for today's picture.
+:::
+
 ## Where the code lives
 
 Everything was handed over in the `cocoa_project_transfer/` folder. Map of what's what:
