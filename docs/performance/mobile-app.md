@@ -24,6 +24,7 @@ For [docs-and-plan#339](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/issues/
 - **Pages** (none needs a login): login `/`, sign-up `/#/userRegister`, and the LIFF link page `/liff-link`, which is where the LINE register link goes. The forgot-password page is not in the table: it exists only on `dev`, so the deployed build does not have it.
 - **What the app calls while it loads**: the login and sign-up pages each send one `GET /api/v1/me` to backend-hub (no token, so it answers 401, after a CORS preflight). It took 287 ms (median, range 268–309 ms) from Bangkok with backend-hub warm. Nothing was written and no account was used. The LIFF link page calls LINE's API (`contextToken`) instead of backend-hub.
 - **Computer speed**: Lighthouse's benchmark index was 2,140–4,180 over the runs (median 3,471; higher is faster), so a real low-end phone will differ.
+- **To measure again**: the two scripts that made these tables are in [`scripts/performance/mobile-web`](https://github.com/Cocoa-CUSAR-dev/docs-and-plan/tree/main/scripts/performance/mobile-web) (`run-lighthouse.sh` for the runs, `summarize.py` for the median table). The README there lists the options and what to check before running on the live site.
 
 ## Results
 
