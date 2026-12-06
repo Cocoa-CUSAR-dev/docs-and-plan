@@ -5,6 +5,10 @@ title: "Target Architecture — New Work"
 
 # Target Architecture — New Work
 
+:::note[Superseded in part]
+These diagrams were drawn before the migration. Since November 2026 the Go and Kotlin servers shown here are merged into one backend, [backend-hub](https://github.com/Cocoa-CUSAR-dev/backend-hub), and the chatbot runs the same code in-process instead of calling them over HTTP, so the two thick arrows in diagram 1 no longer exist. The [Architecture Overview](/docs/architecture/overview) shows the current system; this page is kept as the design record.
+:::
+
 Five diagrams for the new work (LINE OA chatbot, identity linking, reminders), grounded in the ratified **[ADRs](/docs/adr)** and the **[Architecture Review recap](/docs/plans/architecture-session-notes)**. Where [Architecture Overview](/docs/architecture/overview) shows the *existing* system, this page shows the *target* — the old system stays as-is; these diagrams are additive.
 
 Roughly the [C4 model](https://c4model.com/) (Context → Container → Component) plus two standard UML views it doesn't cover (sequence, state machine).

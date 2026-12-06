@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # Mobile App (Flutter)
 
-**Location:** `cocoa_project_transfer/cocoa-app-poc-0.2/` · **Stack:** Flutter 3.9+ (Dart ^3.9.2), BLoC, MapLibre GL, Material 3 · **Talks to:** the Go mobile backend
+**Location:** `cocoa_project_transfer/cocoa-app-poc-0.2/` · **Stack:** Flutter 3.9+ (Dart ^3.9.2), BLoC, MapLibre GL, Material 3 · **Talks to:** [backend-hub](https://github.com/Cocoa-CUSAR-dev/backend-hub) (when this page was written, the Go mobile backend, now retired)
 
 The field app for **Farmer / Processor / Collector** roles. UI is Thai (font: NotoSansThaiLooped). User-facing manuals per role are in the [Archive → Manuals](/docs/archive/manuals).
 
@@ -74,5 +74,5 @@ A recorded performance test (screen recording, `cpu.json`, `memory.csv`, `networ
 
 - [Flutter App Technical Analysis](/docs/phase-0/flutter-analysis) — full architecture writeup (BLoC layers, offline sync, dynamic forms)
 - [Weak-Point Register — APP items](/docs/phase-0#5-flutter-mobile-app) — hardcoded LAN URL, plain HTTP, unencrypted storage
-- [Go Server](/docs/components/go-server) — the backend this app talks to
+- [Go Server](/docs/components/go-server) — the backend this app used to talk to (retired; backend-hub replaced it)
 - [User Manuals (Thai)](/docs/archive/manuals) — per-role guides for v0.2

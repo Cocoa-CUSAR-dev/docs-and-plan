@@ -8,10 +8,9 @@ Bring the system up in this order — everything depends on the database.
 
 ```mermaid
 flowchart LR
-    A[1. Database<br/>NeonDB + schema] --> B[2. Kotlin web backend<br/>:3001]
-    A --> C[2. Go mobile backend<br/>Docker]
+    A[1. Database<br/>NeonDB + schema] --> B[2. backend-hub<br/>FastAPI :8000]
     B --> D[3. Researcher web app<br/>Next.js]
-    C --> E[3. Flutter mobile app]
+    B --> E[3. Flutter mobile app]
 ```
 
 ## 1. Database (PostgreSQL on NeonDB)
@@ -34,6 +33,10 @@ Full details: [Database component page](/docs/components/database).
 
 4. Load seed data (optional): `psql "postgresql://..." -f seed.sql`
 
+:::note[Who owns the schema now]
+The files above are the June handover. Since the migration, the [`database`](https://github.com/Cocoa-CUSAR-dev/database) repo owns the schema as numbered Flyway migrations, and backend-hub never changes it itself.
+:::
+
 :::danger[Do NOT run other.sql as-is]
 
 `other.sql` (the `ref.*_constant` sync triggers) is **truncated and not valid SQL** — the full trigger functions only exist in `backup.sql`, which sits at the CAPSTONE root **next to** (not inside) the transfer folder. Restore them from there first. See [Critical Issue C1](/docs/critical-issues#c1).
@@ -46,29 +49,23 @@ iconv -f UTF-16LE -t UTF-8 backup.sql > backup_utf8.sql
 
 :::
 
-## 2a. Kotlin web backend (`backend-web-transfer-2026-06-16/`)
+## 2. backend-hub ([`backend-hub`](https://github.com/Cocoa-CUSAR-dev/backend-hub) repo)
 
-Prerequisites: **JDK 21**, database from step 1.
+One backend serves the web app, the mobile app and the LINE chatbot. It replaces the Kotlin web backend (`:3001`) and the Go mobile backend (Docker) that earlier versions of this page described; both are retired.
 
-1. Create `./src/.env` — the full variable list is on the [Web Backend page](/docs/components/backend-web#environment).
-2. Generate jOOQ classes and run:
-
-   ```bash
-   ./gradlew generateJooq
-   ./gradlew bootRun
-   ```
-
-3. Server: `http://localhost:3001/api/v1` — Swagger UI at `/api/v1/swagger-ui.html`.
-
-Re-run `generateJooq` after every schema change.
-
-## 2b. Go mobile backend (`go-server-transfer-2026-06-16/`)
-
-Prerequisites: Docker + Docker Compose, and the `env` file configured.
+Prerequisites: **Python 3.12+** and the database from step 1.
 
 ```bash
-docker compose up -d --build
+cp .env.sample .env   # fill in real values
+python -m venv .venv && source .venv/bin/activate   # on Windows: source .venv/Scripts/activate
+pip install -e ".[dev]"
+uvicorn src.main:app --reload
 ```
+
+- Server: `http://localhost:8000`.
+- `DATABASE_URL` must start with `postgresql+asyncpg://` (not the plain `postgresql://` the old Go and Kotlin services used).
+- Every setting is in `src/config.py` and listed in `.env.sample`. Tests (`pytest`) need no real `.env`.
+- Windows with Smart App Control, tests and checks: see the repo's README.
 
 ## 3a. Researcher web app (`researcher-web-app-transfer-2026-05-16/`)
 
@@ -78,6 +75,8 @@ Next.js 16 + React 19, uses `pnpm`. The client never calls the backend directly 
 pnpm install
 pnpm dev
 ```
+
+Set `BACKEND_URL` to your backend-hub, for example `http://localhost:8000`.
 
 Quality check before committing: `pnpm qc` (ESLint + TypeScript), tests with Playwright.
 
@@ -89,6 +88,8 @@ Prerequisites: Flutter 3.9+, Dart SDK ^3.9.2.
 flutter pub get
 flutter run
 ```
+
+The app talks to the deployed backend-hub by default. To use your own, build with `--dart-define=API_BASE_URL=http://localhost:8000` (on an Android emulator the computer is `10.0.2.2`, so use `http://10.0.2.2:8000`).
 
 The app is **offline-first**: submissions queue locally with `pending` status and sync when connectivity returns — keep that in mind when testing against a local backend.
 

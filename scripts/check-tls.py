@@ -2,7 +2,7 @@
 
     python scripts/check-tls.py                      # the default host list below
     python scripts/check-tls.py --postgres <neon-host>  # host part of DATABASE_URL
-    python scripts/check-tls.py some-host.onrender.com
+    python scripts/check-tls.py some-host.vercel.app
 
 Standard library only, and nothing secret: no credentials are needed to see
 whether a host serves a valid certificate, redirects plain HTTP, or (for
@@ -18,9 +18,8 @@ import struct
 
 DEFAULT_HTTPS = [
     "web-app-ivory-nine.vercel.app",  # web-app (Vercel production)
-    "chatbot-alpha-beige-18.vercel.app",  # chatbot / LINE webhook (Vercel)
-    "mobile-backend-render.onrender.com",  # mobile-backend (Render)
-    "mobile-backend-2-t8h6.onrender.com",  # mobile-app's built-in default URL
+    "backend-hub-two.vercel.app",  # backend-hub (Vercel): mobile app's default URL
+    "chatbot-alpha-beige-18.vercel.app",  # old standalone chatbot, retired but still answering (#336)
     "cocoa-cusar-dev.github.io",  # mobile-app web test build (GitHub Pages)
 ]
 # No default Postgres host: this repo is public, and the Neon endpoint is
