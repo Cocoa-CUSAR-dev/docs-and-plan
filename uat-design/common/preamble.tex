@@ -1,0 +1,47 @@
+% Shared preamble for the UAT design documents. Compile with XeLaTeX
+% (see ../build.ps1): Thai needs fontspec and Thai line breaking.
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xunicode}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{amssymb}
+\usepackage{hyperref}
+
+% TH Sarabun New is the standard Thai document font; it renders small, so
+% scale it up. Latin text uses the same font for a uniform look.
+\setmainfont{TH Sarabun New}[Scale=1.45]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+
+\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+
+% A screenshot slot: shows the image if it exists, otherwise a labelled box,
+% so the document builds before the screenshots are taken.
+\newcommand{\screenslot}[2]{%
+  \IfFileExists{#1}{\includegraphics[height=7cm,keepaspectratio]{#1}}{%
+    \fbox{\parbox[c][7cm][c]{4.2cm}{\centering\small ใส่ภาพหน้าจอ\\\texttt{\detokenize{#1}}\\[4pt]#2}}}}
+
+% A tick box for printed forms.
+\newcommand{\tickbox}{$\square$}
+% Likert row helper: five empty boxes.
+\newcommand{\likert}{\tickbox\,1\enspace\tickbox\,2\enspace\tickbox\,3\enspace\tickbox\,4\enspace\tickbox\,5}

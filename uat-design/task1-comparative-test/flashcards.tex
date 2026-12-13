@@ -1,0 +1,93 @@
+% Flashcards for the comparative test: one screenshot per page, sized for an
+% iPad held upright (3:4). Swipe to the next card at the session.
+% Two sets for counterbalancing (see main.tex, Counterbalancing):
+%   set 1 = system A first, then B  (odd participants  P01, P03, ...)
+%   set 2 = system B first, then A  (even participants P02, P04, ...)
+% Build (both sets): powershell -ExecutionPolicy Bypass -File build-flashcards.ps1
+% Cards show only a small neutral code (S1-A), never "old"/"new", so the
+% participant is not told which system is which.
+\documentclass{article}
+\usepackage[paperwidth=15.36cm,paperheight=20.48cm,margin=0.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\setmainfont{TH Sarabun New}[Scale=1.45]
+\XeTeXlinebreaklocale "th"
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% One card: a big title at the top (ภาพฝึก / ภาพที่ 1-10, the same numbers in
+% both sets, so nothing tells the participant which system it is), the image
+% as large as the page allows, and a tiny code bottom-right for note-taking.
+\newcounter{cardno}
+\newcommand{\card}[3]{%
+  \newpage
+  {\LARGE\bfseries #3\par}
+  \vfill
+  {\centering\includegraphics[width=\linewidth,height=17.4cm,keepaspectratio]{#1}\par}
+  \vfill
+  \hfill{\scriptsize\color{black!35}#2}}
+
+% The five cards of one system, S1 to S5, numbered on from the last card.
+\newcommand{\scard}[2]{\stepcounter{cardno}%
+  \card{screenshots/S#1-#2.png}{S#1-#2}{ภาพที่ \arabic{cardno}}}
+\newcommand{\system}[1]{\scard{1}{#1}\scard{2}{#1}\scard{3}{#1}\scard{4}{#1}\scard{5}{#1}}
+
+% A neutral divider between the two systems.
+\newcommand{\divider}{%
+  \newpage
+  \vspace*{\fill}
+  \begin{center}{\Huge ต่อไป ภาพที่ 6--10}\end{center}
+  \vspace*{\fill}}
+
+\ifdefined\BFIRST
+  \def\first{B}\def\second{A}\def\setname{ชุดที่ 2}\def\who{เลขคู่ (P02, P04, \ldots)}
+  \def\practice{screenshots/new/09-province-picker.png}
+\else
+  \def\first{A}\def\second{B}\def\setname{ชุดที่ 1}\def\who{เลขคี่ (P01, P03, \ldots)}
+  \def\practice{screenshots/old/08-province-picker.png}
+\fi
+
+\begin{document}
+
+% Cover: for the facilitator only. Swipe past it before handing over.
+{\Large\bfseries แฟลชการ์ด Comparative test --- \setname}\par\medskip
+ใช้กับผู้เข้าร่วม\textbf{\who}: ระบบ \textbf{\first} ก่อน แล้วค่อยระบบ \textbf{\second}
+
+\medskip
+\textbf{ลำดับหน้า}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+  \item หน้านี้ (สำหรับผู้ทดสอบ ปัดผ่านก่อนยื่นให้ผู้เข้าร่วม)
+  \item ``ภาพฝึก'' ใช้อธิบายวิธีตอบ ไม่จดคะแนน
+  \item[3--7.] ``ภาพที่ 1--5'' = ระบบ \first{} S1--S5 ตามลำดับ
+  \item[8.] หน้า ``ต่อไป'' คั่นระหว่างสองระบบ
+  \item[9--13.] ``ภาพที่ 6--10'' = ระบบ \second{} S1--S5 ตามลำดับ
+  \item[14.] ``ภาพพิเศษ'' = คำแนะนำทีละขั้น (tour) ของระบบ B ใช้หลังถามปิดท้าย
+\end{enumerate}
+
+\textbf{แต่ละภาพ}: ให้ดู 5 วินาที แล้วถาม
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item ``หน้านี้ทำอะไร''
+  \item คำถาม first-click: S1 สมัครใหม่ กดตรงไหน / S2 ดูสวนตัวเอง กดตรงไหน /
+        S3 กรอกครบแล้ว กดบันทึกตรงไหน / S4 เพิ่มแปลง กดตรงไหน /
+        S5 วันนี้ใส่ปุ๋ย กดตรงไหน
+\end{itemize}
+
+\textbf{ภาพพิเศษ} (หลังถามปิดท้าย ไม่จับเวลา) ถาม
+\begin{itemize}\setlength{\itemsep}{0pt}
+  \item ``อ่านกล่องข้อความนี้แล้ว รู้ไหมว่าต้องทำอะไร''
+  \item ``อยากให้แอปมีคำแนะนำแบบนี้ไหม''
+\end{itemize}
+
+{\small\color{black!60} มุมขวาล่างของแต่ละภาพมีรหัสเล็กๆ (เช่น S1-A) ไว้จดผล
+ไม่ต้องบอกผู้เข้าร่วมว่า A หรือ B คือระบบไหน}
+
+\card{\practice}{ฝึก}{ภาพฝึก}
+\system{\first}
+\divider
+\system{\second}
+% Extra card: the step-by-step tour, which only system B has, so it is not
+% part of the A/B scoring. Shown after the closing question.
+\card{screenshots/new/02-register-tour.png}{TOUR}{ภาพพิเศษ}
+
+\end{document}

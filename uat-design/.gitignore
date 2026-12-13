@@ -1,0 +1,8 @@
+# LaTeX build output
+*.aux
+*.log
+*.out
+*.toc
+*.synctex*
+# Local test credentials never go in this public repo
+LOCAL-TEST-ACCOUNTS.md

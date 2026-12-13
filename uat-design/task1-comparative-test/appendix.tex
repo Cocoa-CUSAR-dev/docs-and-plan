@@ -1,0 +1,81 @@
+% Appendix: every captured screen, old system (left) vs new system (right),
+% in the order a farmer meets them. For the advisor, not for participants.
+% Notes cite the item numbers in IMPROVEMENTS.md.
+
+% One row: old image | new image, then a one-line note. "-" = no such screen.
+\newcommand{\shot}[1]{%
+  \ifx-#1\relax
+    \fbox{\parbox[b][5.2cm][c]{3cm}{\centering\small ไม่มีหน้านี้}}%
+  \else
+    \includegraphics[height=5.4cm,width=7cm,keepaspectratio]{screenshots/small/#1.jpg}%
+  \fi}
+\newcommand{\pair}[3]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tabular}{cc}
+    \shot{#1} & \shot{#2} \\
+    {\scriptsize\ifx-#1\relax --\else\detokenize{#1}\fi} &
+    {\scriptsize\ifx-#2\relax --\else\detokenize{#2}\fi} \\
+  \end{tabular}\par
+  {\small #3}
+  \end{minipage}\par\medskip}
+
+\clearpage
+\appendix
+\section*{ภาคผนวก: ภาพหน้าจอทั้งหมด ระบบเดิม (ซ้าย) เทียบระบบใหม่ (ขวา)}
+\addcontentsline{toc}{section}{ภาคผนวก}
+ภาพทั้งหมดถ่ายจากการรันทั้งสองระบบบนเครื่องเดียวกัน ด้วยข้อมูลทดสอบ (ไม่มีข้อมูลเกษตรกรจริง)
+วันที่ 11--13 ธ.ค. 2569 เรียงตามลำดับที่เกษตรกรเจอจริง ``ข้อ'' ในคำอธิบายคือเลขข้อในไฟล์ IMPROVEMENTS.md
+ภาคผนวกนี้ไว้ให้อาจารย์ดูประกอบ ไม่ได้ใช้ทดสอบกับผู้เข้าร่วม
+
+\subsection*{ก. เข้าระบบและสมัครสมาชิก}
+\pair{old/01-welcome}{new/01-login}{ระบบเดิมถาม ``มีบัญชีหรือยัง'' ก่อน ระบบใหม่เข้าหน้า login ทันที มีลิงก์สมัครด้านล่าง (ข้อ 6)}
+\pair{old/02-login}{new/03-register}{หน้า login เดิม / หน้าสมัครใหม่}
+\pair{old/03-register}{new/04-register-filled}{ระบบใหม่ตรวจรหัสผ่านขณะพิมพ์: อย่างน้อย 6 ตัว และรหัสผ่านตรงกัน (ข้อ 7)}
+\pair{-}{new/02-register-tour}{ระบบใหม่มีคำแนะนำทีละขั้น (tour) 22 ขั้น กดข้ามได้ เรียกดูใหม่จากปุ่ม ? (ข้อ 5)}
+\pair{old/04-choose-role}{new/05-choose-role}{ระบบเดิมเลือกบทบาทได้อันเดียว ระบบใหม่เลือกได้หลายบทบาท (ข้อ 8)}
+
+\subsection*{ข. ข้อมูลเกษตรกร}
+\pair{old/05-farmer-step1}{new/06-farmer-step1}{ระบบใหม่: ปุ่ม ``ถัดไป'' เป็นสีเทาจนกว่าจะกรอกช่องบังคับครบ (ข้อ 10)}
+\pair{-}{new/07-farmer-step1-filled}{ระบบใหม่เติมเบอร์โทรจากตอนสมัครให้อัตโนมัติ (ข้อ 11)}
+\pair{old/06-farmer-step2}{new/08-farmer-step2}{หน้าที่อยู่}
+\pair{old/08-province-picker}{new/09-province-picker}{หน้าต่างค้นหาจังหวัด (DB ทดสอบมี 3 จังหวัด ไม่ใช่จุดเทียบ)}
+\pair{old/07-farmer-step3}{new/10-farmer-step2-filled}{}
+\pair{old/09-farmer-step4}{new/11-farmer-step3}{ระบบใหม่ช่องตัวเลขพิมพ์ได้เลย ระบบเดิมต้องกด +1 ทีละครั้ง (ข้อ 12)}
+\pair{old/10-farmer-step5}{new/12-farmer-step3-filled}{ฟอร์มเกษตรกร: ระบบเดิม 5 หน้า ระบบใหม่ 4 หน้า (ข้อ 9)}
+\pair{-}{new/13-farmer-review}{ระบบใหม่มีหน้าสรุปก่อนส่ง แก้เฉพาะส่วนได้ (ข้อ 11b)}
+\pair{old/11-home}{new/14-home}{หน้าแรก: ระบบใหม่แตะเลือกวันในสัปดาห์ได้ และบอกเมื่อไม่มีงาน (ข้อ 11c)}
+
+\subsection*{ค. ลงทะเบียนฟาร์ม}
+\pair{old/12-farm-empty}{new/15-farm-empty}{หน้าฟาร์มเมื่อยังไม่มีฟาร์ม}
+\pair{old/13-farm-step1}{new/16-farm-step1}{ระบบใหม่มีช่องชื่อผู้ติดต่อ และเติมรหัสไปรษณีย์จากตำบลให้ (ข้อ 1)}
+\pair{-}{new/17-farm-step1-filled}{}
+\pair{old/14-farm-step2}{new/18-farm-step2-filled}{}
+\pair{old/15-farm-step3}{new/19-farm-step3}{ระบบใหม่บอกชนิดและขนาดไฟล์รูปก่อนเลือก (ข้อ 11d)}
+\pair{old/16-farm-map-empty}{new/20-farm-map-empty}{หาตำแหน่งไม่ได้: ระบบเดิมเปิดที่กรุงเทพฯ เงียบๆ ระบบใหม่เปิดทั้งประเทศและขึ้นคำแนะนำชั่วคราว (ข้อ 11e)}
+\pair{old/17-farm-map-pinned}{new/21-farm-map-pinned}{ปักตำแหน่งฟาร์ม}
+\pair{old/18-farm-step3-filled}{new/22-farm-step3-filled}{กรอกครบ พร้อมบันทึก (ภาพ S3 ในการทดสอบ)}
+\pair{old/19-farm-register-error}{new/23-farm-list}{\textbf{ระบบเดิมบันทึกไม่ผ่าน} (server บังคับช่องที่ฟอร์มไม่มี) ระบบใหม่บันทึกสำเร็จ (ข้อ 1)}
+\pair{old/20-farm-list}{-}{รายการฟาร์มของระบบเดิม หลังทีมเติมช่องที่ขาดให้เองผ่าน proxy (หัวข้อ 4 ใน IMPROVEMENTS.md)}
+
+\subsection*{ง. ลงทะเบียนแปลง}
+\pair{old/21-plot-step01}{new/24-plot-step01}{ทั้งสองระบบยังเป็น 11 หน้า หน้าละ 1 คำถาม (ข้อ 13)}
+\pair{-}{new/25-plot-step01-error}{ระบบใหม่ฟอร์มแปลงเตือนด้วยกรอบแดง ต่างจากฟอร์มอื่นที่ใช้ปุ่มสีเทา (ยังไม่สม่ำเสมอ)}
+\pair{old/22-plot-step03-area}{new/26-plot-step03-area}{ช่องพื้นที่: ระบบใหม่พิมพ์ตัวเลขได้ (ข้อ 12)}
+\pair{old/23-plot-step04-yesno}{new/27-plot-step04-yesno}{}
+\pair{old/24-plot-step05-landtype}{new/28-plot-step05-landtype}{ตัวเลือกในระบบใหม่ก๊อปจาก DB ระบบเดิม เทียบได้แค่การจัดวาง}
+\pair{old/25-plot-step07-water}{new/29-plot-step07-water}{\textbf{ยังเหมือนเดิม:} ``อื่นๆ'' อยู่กลางรายการ และตัวเลือกสุดท้ายโดนปุ่มบัง (ข้อ 14)}
+\pair{old/26-plot-step09-date}{new/30-plot-step09-date}{}
+\pair{-}{new/31-plot-step10-gis}{}
+\pair{old/27-plot-map-polygon}{new/32-plot-map-polygon}{\textbf{ยังเหมือนเดิม:} ไม่เตือนเมื่อพื้นที่ที่กรอกกับที่วาดไม่ตรงกัน}
+\pair{-}{new/33-plot-step11-photo}{}
+\pair{old/28-farm-with-plot}{new/34-farm-with-plot}{หน้าฟาร์มที่มีแปลงแล้ว (ภาพ S4) ระบบใหม่มีแถบยืนยันและภาพปก (ข้อ 12b); \textbf{ทั้งสองระบบกดชื่อแปลงแล้วไม่ไปไหน} (ข้อ 2)}
+
+\subsection*{จ. บันทึกกิจกรรม}
+\pair{old/29-home-tasks}{new/35-home-tasks}{หน้าแรกที่มีงาน (งานเปิดเองใน DB ทดสอบ จำนวนงานไม่ใช่จุดเทียบ)}
+\pair{-}{new/36-activity-step1}{ระบบใหม่ถามฟาร์มก่อน (ข้อ 3) และมีปุ่ม ``บันทึกแบบร่าง'' (ข้อ 11f); \textbf{ยังแสดงฟาร์มของเกษตรกรคนอื่นด้วย} (docs-and-plan\#392)}
+\pair{-}{new/37-activity-step2-plot}{ระบบใหม่ถามแปลง แสดงเฉพาะแปลงของฟาร์มที่เลือก (ข้อ 3)}
+\pair{old/30-activity-step1}{new/38-activity-step3-type}{เลือกกิจกรรม (ภาพ S5)}
+\pair{-}{new/39-activity-step4-note}{}
+\pair{-}{new/40-activity-step5-location}{}
+\pair{-}{new/41-activity-step6-photo}{\textbf{ช่องแนบภาพแนบรูปไม่ได้จริง} เป็นช่องข้อความ (docs-and-plan\#391)}
+\pair{old/31-activity-done}{new/42-activity-done}{บันทึกสำเร็จ}
