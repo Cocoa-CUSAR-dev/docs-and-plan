@@ -1,0 +1,112 @@
+% The tick sheet the RESEARCHER fills in (one per person). Same layout as the
+% farmer sheet (task3-satisfaction-privacy/farmer-sheet.tex) so results from
+% both groups look alike, but researchers read it themselves. Same question
+% numbers as survey.tex, so results copy straight across. No correct answers
+% printed here (survey.tex keeps those for the facilitator).
+% Build: xelatex researcher-sheet.tex (no references, one pass is enough).
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage{fontspec}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\setmainfont{TH Sarabun New}[Scale=1.5]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% A face for scale point #1 (1 = very unhappy ... 5 = very happy).
+\newcommand{\face}[1]{%
+  \begin{tikzpicture}[baseline=-3pt,scale=0.32]
+    \draw[line width=0.8pt] (0,0) circle (1);
+    \fill (-0.35,0.3) circle (0.11); \fill (0.35,0.3) circle (0.11);
+    \pgfmathsetmacro{\bend}{(#1-3)*0.22}
+    \draw[line width=0.8pt] (-0.45,-0.35) .. controls (0,-0.35-\bend) .. (0.45,-0.35);
+  \end{tikzpicture}}
+\newcommand{\bx}{\tikz[baseline=-4pt]\draw[line width=0.9pt] (0,-0.3) rectangle (0.55,0.25);}
+\newcommand{\five}{\bx & \bx & \bx & \bx & \bx}
+
+\newenvironment{scale}[1]{%
+  \renewcommand{\arraystretch}{1.45}
+  \begin{longtable}{@{}>{\raggedright}p{0.9cm}>{\raggedright}p{8.2cm}*{5}{>{\centering\arraybackslash}p{1.25cm}}@{}}
+  \multicolumn{7}{@{}l}{\large\bfseries #1}\\[2pt]
+  & & \face{1} & \face{2} & \face{3} & \face{4} & \face{5} \\[-6pt]
+  & & {\small\mbox{ไม่ใช่เลย}} & {\small ไม่ค่อย} & {\small เฉยๆ} & {\small ใช่} & {\small ใช่มาก} \\
+  \hline
+  \endhead
+}{\end{longtable}}
+\newcommand{\q}[2]{#1 & #2 & \five \\ \hline}
+
+\begin{document}
+
+{\LARGE\bfseries แบบสอบถามเว็บนักวิจัย}\hfill รหัส \rule{2.2cm}{0.5pt}\par
+\smallskip
+ติ๊ก \bx{} ข้อละ \textbf{1 ช่อง} ตามที่รู้สึกจริง ไม่มีถูกผิด \quad ไม่ต้องเขียนชื่อ \quad ข้ามข้อไหนก็ได้\par
+``ระบบ'' = เว็บนักวิจัยของโครงการ (ระบบใหม่ที่เพิ่งลองใช้)
+
+\begin{scale}{ส่วนที่ 1: การใช้งานโดยรวม}
+\q{1}{ฉันคิดว่าจะใช้ระบบนี้บ่อย ๆ}
+\q{2}{ระบบนี้ยุ่งยากเกินความจำเป็น}
+\q{3}{ระบบนี้ใช้งานง่าย}
+\q{4}{ฉันต้องมีคนช่วยถึงจะใช้ระบบนี้ได้}
+\q{5}{ส่วนต่าง ๆ ของระบบทำงานเข้ากันได้ดี}
+\q{6}{ระบบนี้มีหลายอย่างที่ไม่สอดคล้องกัน}
+\q{7}{คนส่วนใหญ่น่าจะเรียนรู้วิธีใช้ได้เร็ว}
+\q{8}{ระบบนี้ใช้งานลำบาก}
+\q{9}{ฉันรู้สึกมั่นใจตอนใช้ระบบนี้}
+\q{10}{ต้องเรียนรู้หลายอย่างก่อนจะใช้ได้}
+\end{scale}
+
+\begin{scale}{ส่วนที่ 2: งานของนักวิจัย}
+\q{R1}{กราฟใน Dashboard ตอบคำถามที่ต้องใช้ในงานวิจัย}
+\q{R2}{หาข้อมูลของจังหวัดหรือปีที่ต้องการได้ง่าย}
+\q{R3}{สร้างหรือแก้ฟอร์มที่ส่งให้เกษตรกรได้เอง}
+\q{R4}{ตรวจได้ว่าคำตอบของเกษตรกรถูกต้องก่อนใช้}
+\q{R5}{อ่านคำตอบบนเว็บเข้าใจ (รู้ว่าเลือกฟาร์ม/แปลงไหน)}
+\q{R6}{ไฟล์ Excel ที่ดาวน์โหลดใช้วิเคราะห์ต่อได้ทันที}
+\q{R7}{คำและป้ายในเว็บเข้าใจง่าย ไม่มีศัพท์เทคนิค}
+\end{scale}
+
+\newpage
+\begin{scale}{ส่วนที่ 3: การเข้าถึงข้อมูลเกษตรกร}
+\q{D1}{ฉันรู้ว่าฉันเห็นข้อมูลส่วนตัวอะไรของเกษตรกรได้บ้าง}
+\q{D2}{เว็บแสดงเฉพาะข้อมูลที่จำเป็นต่องานวิจัย}
+\q{D3}{ฉันรู้ว่าควรเก็บไฟล์ที่ดาวน์โหลดอย่างไรให้ปลอดภัย}
+\q{D4}{ไฟล์ดาวน์โหลดควรซ่อนชื่อและเบอร์โทรเกษตรกรไว้ก่อน}
+\q{D5}{ระบบควรบันทึกว่าใครแก้คำตอบของเกษตรกร และเมื่อไร}
+\q{D6}{ฉันเชื่อคำตอบที่ AI ดึงจากแชต หลังตรวจในหน้า Review}
+\end{scale}
+
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{@{}>{\raggedright}p{0.9cm}>{\raggedright}p{8.9cm}*{3}{>{\centering\arraybackslash}p{1.9cm}}@{}}
+\multicolumn{5}{@{}l}{\large\bfseries ส่วนที่ 4: ข้อความนี้จริงไหม}\\[2pt]
+& & \textbf{จริง} & \textbf{ไม่จริง} & \textbf{ไม่แน่ใจ} \\ \hline
+\endhead
+K1 & ไฟล์ XLSX ที่ดาวน์โหลดแล้ว ระบบลบหรือเรียกคืนจากเครื่องฉันไม่ได้ & \bx & \bx & \bx \\ \hline
+K2 & คำตอบที่ติดป้าย AI-extracted คือคำตอบที่ระบบดึงจากแชตของเกษตรกร & \bx & \bx & \bx \\ \hline
+K3 & แก้คำตอบในหน้า Review แล้ว คำตอบเดิมยังเก็บไว้ดูย้อนหลังได้ & \bx & \bx & \bx \\ \hline
+K4 & นักวิจัยทุกคนเห็นข้อมูลเกษตรกรได้ทุกจังหวัด & \bx & \bx & \bx \\ \hline
+K5 & เกษตรกรได้รับแจ้งเมื่อนักวิจัยแก้คำตอบของตน & \bx & \bx & \bx \\ \hline
+\end{longtable}
+
+\medskip
+{\large\bfseries ส่วนที่ 5: ส่งต่อไฟล์}\par\smallskip
+ถ้าเพื่อนนักวิจัย\textbf{นอกโครงการ}ขอไฟล์คำตอบทั้งหมดที่คุณดาวน์โหลดมา คุณจะ\par\smallskip
+\bx~ส่งทั้งไฟล์ \qquad \bx~ลบชื่อ/เบอร์โทรก่อนส่ง \qquad \bx\ ถามหัวหน้าโครงการก่อน \qquad \bx\ ไม่ส่ง
+
+\medskip
+ระบบควรช่วยอะไร (ติ๊กได้หลายช่อง)\par\smallskip
+\bx\ ปุ่มดาวน์โหลดแบบซ่อนชื่อ \qquad \bx\ ข้อความเตือนก่อนดาวน์โหลด \qquad \bx\ บันทึกว่าใครดาวน์โหลด\par\smallskip
+\bx\ อื่น ๆ \rule{6cm}{0.5pt}
+
+\medskip
+{\large\bfseries ส่วนที่ 6: ความเห็นเพิ่มเติม}\par\smallskip
+ถ้าแก้ได้หนึ่งอย่าง อยากให้แก้อะไร\par\medskip
+\rule{\linewidth}{0.5pt}\par\bigskip
+\rule{\linewidth}{0.5pt}
+
+\medskip
+\begin{center}\large ขอบคุณมากครับ/ค่ะ\end{center}
+
+\end{document}

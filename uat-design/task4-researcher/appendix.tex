@@ -1,0 +1,58 @@
+% Appendix: every captured screen, old system (left) vs new system (right),
+% in the order a researcher meets them. For the advisor, not for participants.
+% Notes cite the item numbers in IMPROVEMENTS.md.
+
+% One row: old image | new image, then a one-line note. "-" = no such screen.
+% Desktop screenshots are landscape, so cells are width-bound.
+\newcommand{\shot}[1]{%
+  \ifx-#1\relax
+    \fbox{\parbox[b][3.6cm][c]{5.6cm}{\centering\small ไม่มีหน้านี้}}%
+  \else
+    \includegraphics[height=5.4cm,width=7.6cm,keepaspectratio]{screenshots/small/#1.jpg}%
+  \fi}
+\newcommand{\pair}[3]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+  \begin{tabular}{cc}
+    \shot{#1} & \shot{#2} \\
+    {\scriptsize\ifx-#1\relax --\else\detokenize{#1}\fi} &
+    {\scriptsize\ifx-#2\relax --\else\detokenize{#2}\fi} \\
+  \end{tabular}\par
+  {\small #3}
+  \end{minipage}\par\medskip}
+
+\clearpage
+\section*{ภาคผนวก ข: ภาพหน้าจอทั้งหมด ระบบเดิม (ซ้าย) เทียบระบบใหม่ (ขวา)}
+\addcontentsline{toc}{section}{ภาคผนวก ข}
+ภาพทั้งหมดถ่ายจากการรันทั้งสองระบบบนเครื่องเดียวกัน ขนาดหน้าจอ 1280$\times$800 ด้วยข้อมูลทดสอบ
+(ระบบเดิมใช้สำเนาฐานข้อมูลที่เปลี่ยนข้อมูลส่วนตัวเป็นข้อมูลปลอมทั้งหมด) วันที่ 13 ธ.ค. 2569
+``ข้อ'' ในคำอธิบายคือเลขข้อในไฟล์ IMPROVEMENTS.md ภาคผนวกนี้ไว้ให้อาจารย์ดูประกอบ ไม่ได้ใช้ทดสอบกับผู้เข้าร่วม
+ปุ่ม ``N'' มุมล่างซ้ายเป็นของโหมดพัฒนา (Next.js) ไม่ใช่ส่วนของระบบ
+
+\subsection*{ก. หน้าแรกและเข้าสู่ระบบ}
+\pair{old/01-landing}{new/01-landing}{หน้าแรก (ภาพฝึกในการทดสอบ) ภาพ 01--04 ของระบบเดิมแคปที่หน้าต่างแคบกว่า จึงเป็นแนวตั้ง}
+\pair{old/02-landing-about}{new/02-landing-journey1}{ระบบเดิมยังเป็นข้อความตัวอย่าง (Lorem ipsum) ระบบใหม่มีเนื้อหาจริง (ข้อ 1)}
+\pair{-}{new/03-landing-tools}{ระบบใหม่อธิบายเครื่องมือ 4 อย่างของเว็บ (ข้อ 1)}
+\pair{-}{new/04-landing-market}{}
+\pair{old/03-landing-footer}{new/05-landing-footer}{ระบบเดิมมีการ์ด ``Placeholder'' ว่าง ๆ (ข้อ 1)}
+\pair{old/04-login}{new/06-login}{ระบบใหม่รับชื่อผู้ใช้หรืออีเมล มีลืมรหัสผ่านและสมัครด้วยรหัสเชิญ (ข้อ 2); \textbf{ยังเหมือนเดิม:} ต้องติ๊ก Terms ทุกครั้ง (ภาพ S1)}
+
+\subsection*{ข. Dashboard}
+\pair{old/05-dashboard-harvest}{new/07-dashboard-harvest}{\textbf{ยังเหมือนเดิม:} กราฟ 6 อัน เลือกปีแยกทีละกราฟ เปิดมาที่ปีปัจจุบัน (ภาพ S2) ภาพนี้ตั้งเป็นปี 2024 ทุกกราฟแล้ว}
+\pair{-}{new/08-dashboard-menu}{เมนูด้านซ้ายมีไอคอนและหัวข้อย่อย (ข้อ 3)}
+\pair{old/06-dashboard-users}{new/09-dashboard-users}{ข้อมูลผู้ใช้}
+
+\subsection*{ค. แผนที่}
+\pair{old/07-map}{new/10-map}{ระบบใหม่มีช่อง ``Search province'' (ข้อ 4)}
+\pair{old/08-map-province}{new/11-map-province}{ระบบใหม่ค้นหาจังหวัดแล้วแผนที่ซูมไปเอง กราฟมีข้อมูล ระบบเดิมคลิกบนแผนที่เท่านั้น ลากแล้วกระโดดไกล (ข้อ 4; ภาพ S3) ข้อมูลเก็บเกี่ยวทดสอบอยู่คนละจังหวัด จึงไม่เทียบตัวเลขในกราฟ}
+
+\subsection*{ง. ฟอร์ม (งานที่ส่งให้เกษตรกร)}
+\pair{old/09-form-menu}{new/12-form-menu}{ระบบเดิมเป็นข้อความ + ลิงก์ 2 อัน ระบบใหม่เป็นการ์ด 4 ใบ เพิ่มสร้างฟอร์มและแผนผังข้อมูล (ข้อ 5)}
+\pair{old/10-form-edit-empty}{new/13-form-edit-empty}{ระบบใหม่เพิ่มปุ่ม Duplicate / Full Edit / Reminder (ข้อ 6) แจ้งเตือนเดิมสะกดผิด ``successfuly'' (ข้อ 7)}
+\pair{old/11-form-dropdown}{new/14-form-dropdown}{\textbf{ยังเหมือนเดิม:} รายการฟอร์มเป็น dropdown ไม่มีสถานะ/จำนวนคำตอบ/ช่องค้นหา (DB ทดสอบมีฟอร์มไม่เท่ากัน ไม่ใช่จุดเทียบ)}
+\pair{old/12-form-edit-fields}{new/15-form-edit-fields}{ตารางเปิด/ปิดและบังคับตอบหน้าตาเหมือนเดิม (ภาพ S4); ระบบเดิมหน้าว่าง \textasciitilde 4 วินาทีก่อนโหลดเสร็จ (ข้อ 7); \textbf{ยังเหมือนเดิม:} ชื่อ section เป็นชื่อตารางในฐานข้อมูล}
+\pair{-}{new/16-form-full-edit}{\textbf{ใหม่ทั้งหน้า:} แก้ข้อความ/ประเภท/ลำดับคำถาม ลบคำถาม ตั้งส่งซ้ำได้ (ข้อ 8); ยังมีศัพท์เทคนิค ``Handler'', ``farm\_id''}
+
+\subsection*{จ. คำตอบของเกษตรกร}
+\pair{old/13-form-viewer-list}{new/17-form-viewer-list}{ระบบเดิมแสดงชื่อฟอร์มซ้ำหลายบรรทัดตามวันที่ ระบบใหม่บรรทัดเดียวต่อฟอร์ม (ข้อ 9)}
+\pair{old/14-responses}{new/18-responses}{\textbf{ยังเหมือนเดิม:} คำตอบแบบตัวเลือกเป็นรหัส UUID อ่านไม่ออก (ภาพ S5); ระบบใหม่เพิ่มปุ่ม Review \& correct และแท็บ ``ข้อมูลไปลงที่ไหน'' (ข้อ 10--11)}
+\pair{-}{new/19-review}{\textbf{ใหม่ทั้งหน้า:} การ์ดทีละเกษตรกร มีเวลาส่ง แก้คำตอบได้ กรองคำตอบที่ AI ดึงมา (ข้อ 10); ช่องตัวเลือกยังเป็นรหัสและกดแก้ไม่ได้}
