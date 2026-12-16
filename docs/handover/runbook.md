@@ -16,7 +16,7 @@ Each section is a checklist: read it top to bottom and stop at the first step th
 ```mermaid
 flowchart LR
   farmer([Farmer]) -->|LINE chat| line[LINE Platform]
-  farmer -->|Android app| mobile[mobile-app<br/>Flutter]
+  farmer -->|web app| mobile[mobile-app<br/>Flutter web on GitHub Pages]
   researcher([Researcher / admin]) --> web[web-app<br/>Next.js on Vercel]
   line -->|webhook| hub[backend-hub<br/>FastAPI on Vercel]
   mobile --> hub
@@ -32,7 +32,7 @@ flowchart LR
 |---|---|---|---|
 | API for web, mobile and LINE | `backend-hub` | Vercel | Vercel builds every push; `main` is production, other branches are previews |
 | Researcher web app | `web-app` | Vercel | Vercel builds every push. The `cd.yml` workflow also pushes a Docker image to GHCR (not used by Vercel) |
-| Farmer app | `mobile-app` | Android APK (client) | `cd.yml` builds the APK; the web build used for LIFF linking goes to GitHub Pages (`deploy-web-test.yml`) |
+| App for farmers, processors and hub collectors | `mobile-app` | Flutter web build on GitHub Pages (users open it in the phone browser and through LIFF) | `deploy-web-test.yml` publishes it on every push to `main`. `cd.yml` also builds an Android APK |
 | Database schema | `database` | Neon | Flyway, run by hand (section 4) |
 | Docs (this site) | `docs-and-plan` | Not hosted yet | Read it on GitHub, or `npm ci && npm start` in the repo |
 
@@ -112,9 +112,10 @@ flutter build apk --release --dart-define=API_BASE_URL=<backend-hub URL>
 
 ### mobile-app
 
-1. Merge into `main`; `cd.yml` builds the release APK.
-2. Download the APK from the workflow run's artifacts and distribute it (farmers install it by hand in Phase I).
-3. Old APKs keep working as long as the API stays compatible: never remove or rename an endpoint the app still calls without shipping a new APK first.
+1. Open a PR into `dev`; CI must pass. Release by merging `dev` into `main`.
+2. `deploy-web-test.yml` builds the web app and publishes it to GitHub Pages. Check the Actions run is green, then open the site and reload it.
+3. Users who keep the page open still run the old build until they reload, so keep the API compatible: never remove or rename an endpoint in the same release as the app change that stops calling it.
+4. `cd.yml` also builds an Android APK (download it from the run's artifacts). Anyone who installed an APK keeps the old version until they install a new one.
 
 ## 4. Database migrations
 
@@ -138,11 +139,11 @@ The `database` repo is the **only** place the schema changes (Flyway). backend-h
 
 backend-hub runs on Vercel, so its in-process scheduler is off. **cron-job.org** calls these routes with `Authorization: Bearer <CRON_SECRET>`:
 
-| Route | Method | What it does |
-|---|---|---|
-| `/internal/cron/reminders` | GET | Sends due LINE reminders |
-| `/internal/cron/pause-idle-conversations` | GET | Pauses chats nobody answered |
-| `/internal/cron/recurrence` | POST | Creates the next cycle of recurring tasks (daily) |
+| Route | Method | When | What it does |
+|---|---|---|---|
+| `/internal/cron/reminders` | GET | Every few minutes (at least as often as the reminder times need) | Sends due LINE reminders. Each reminder goes out at most once a day, so calling more often is harmless |
+| `/internal/cron/pause-idle-conversations` | GET | Daily at 22:00 Asia/Bangkok (15:00 UTC) | Pauses chats nobody answered. The route does not check the time itself |
+| `/internal/cron/recurrence` | POST or GET | Daily at 00:05 Asia/Bangkok (17:05 UTC) | Opens the next round of recurring tasks. Answers 500 when a round failed, so the job's alert fires |
 
 The `cron-*.yml` GitHub Actions workflows in backend-hub call the same routes and can be run by hand (Actions → workflow → **Run workflow**) as a backup. They use the repo secrets `CRON_SECRET` and `CHATBOT_URL`.
 
@@ -170,7 +171,12 @@ The `cron-*.yml` GitHub Actions workflows in backend-hub call the same routes an
 1. cron-job.org → the reminders job → history: did it run, and what status came back?
    - **401** → `CRON_SECRET` differs between cron-job.org and Vercel.
    - **404 / 5xx** → wrong URL (it must point at backend-hub, not a retired service) or a backend error (Vercel logs).
-2. If the job ran but nobody got a message: the task's reminder schedule must be active, and the farmer must have a linked LINE account (`auth.line_identity`).
+2. If the job ran but nobody got a message, check the reminder itself. A reminder goes out once a day at its `time_of_day` (Asia/Bangkok), while the task is open, to a user who:
+   - is one of the reminder's recipients and one of the task's recipients;
+   - has a linked LINE account (`auth.line_identity`);
+   - has not submitted the task yet.
+
+   The schedule must be active, and a user already reminded today is not reminded again.
 3. Times are **Asia/Bangkok** wall-clock for task open/close; `sent_at` and other event times are stored in UTC. A reminder "7 hours late" is a time-zone mix-up, not a cron problem.
 4. Send the missed run by hand: Actions → `cron-reminders.yml` → Run workflow.
 

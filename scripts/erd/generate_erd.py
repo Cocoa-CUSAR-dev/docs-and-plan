@@ -75,7 +75,8 @@ async def dump(url: str) -> dict:
                 join pg_namespace n on n.oid=cl.relnamespace
                 join unnest(co.conkey) k(attnum) on true
                 join pg_attribute a on a.attrelid=cl.oid and a.attnum=k.attnum
-                where co.contype='p' and n.nspname not in {SKIP}""")
+                where co.contype='p' and n.nspname not in {SKIP}
+                order by 1,2,3""")
             fks = await conn.fetch(f"""
                 select n.nspname s, cl.relname t, a.attname col, fn.nspname fs, fcl.relname ft, fa.attname fcol
                 from pg_constraint co
@@ -84,7 +85,8 @@ async def dump(url: str) -> dict:
                 join unnest(co.conkey, co.confkey) k(a1, a2) on true
                 join pg_attribute a on a.attrelid=cl.oid and a.attnum=k.a1
                 join pg_attribute fa on fa.attrelid=fcl.oid and fa.attnum=k.a2
-                where co.contype='f' and n.nspname not in {SKIP}""")
+                where co.contype='f' and n.nspname not in {SKIP}
+                order by 1,2,3,4,5,6""")
             uq = await conn.fetch(f"""
                 select n.nspname s, cl.relname t, array_agg(a.attname order by a.attname) cols
                 from pg_constraint co join pg_class cl on cl.oid=co.conrelid
@@ -92,7 +94,8 @@ async def dump(url: str) -> dict:
                 join unnest(co.conkey) k(attnum) on true
                 join pg_attribute a on a.attrelid=cl.oid and a.attnum=k.attnum
                 where co.contype='u' and n.nspname not in {SKIP}
-                group by co.oid, n.nspname, cl.relname""")
+                group by co.oid, n.nspname, cl.relname
+                order by 1,2,3""")
             ver = await conn.fetch("""select version, description from public.flyway_schema_history
                                       where success order by installed_rank desc limit 1""")
     finally:
@@ -160,7 +163,7 @@ def render(d: dict) -> str:
         "",
         ":::info[Generated]",
         f"Generated from the live database catalog on {dt.date.today().isoformat()}"
-        + (f', schema version **V{version["version"]}** ({version["description"]})' if version else "")
+        + (f', schema version **V{version["version"]}** (`V{version["version"]}__{version["description"].replace(" ", "_")}`)' if version else "")
         + f". {len(tables)} tables, {len(fks)} foreign keys. "
         "Regenerate with `scripts/erd/generate_erd.py` after a migration; do not edit by hand.",
         ":::",

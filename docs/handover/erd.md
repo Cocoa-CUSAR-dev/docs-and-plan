@@ -6,7 +6,7 @@ title: Database ERD
 # Database ERD
 
 :::info[Generated]
-Generated from the live database catalog on 2026-12-11, schema version **V39** (failed attempt). 83 tables, 114 foreign keys. Regenerate with `scripts/erd/generate_erd.py` after a migration; do not edit by hand.
+Generated from the live database catalog on 2026-12-11, schema version **V39** (`V39__failed_attempt`). 83 tables, 114 foreign keys. Regenerate with `scripts/erd/generate_erd.py` after a migration; do not edit by hand.
 :::
 
 How to read the diagrams:
