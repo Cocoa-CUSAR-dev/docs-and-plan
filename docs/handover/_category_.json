@@ -1,0 +1,9 @@
+{
+  "label": "Handover",
+  "position": 2.5,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "description": "What the maintaining team needs to run the system: the database ERD and the operations runbook."
+  }
+}
