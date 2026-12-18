@@ -1,0 +1,133 @@
+% Facilitator script for the researcher web app comparative test (Task 4): the exact questions to read
+% for every flashcard, with the correct tap target on system A and B.
+% Several facilitators run sessions, so everyone reads the same words.
+% Order-independent: each S lists which card number it is in set 1 and set 2.
+% Questions marked * exist on only one system: ask them, record them, but
+% leave them out of the A/B comparison.
+% Build: xelatex facilitator-script.tex
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setmainfont{TH Sarabun New}[Scale=1.5]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+
+\newcommand{\say}[1]{\textbf{``#1''}}
+% One card block: title, where it sits in each set.
+\newcommand{\cardhead}[2]{%
+  \par\medskip\noindent\colorbox{black!10}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  {\Large\bfseries #1}\hfill{\small #2}}}\par\smallskip}
+% Question table: no. | question to read | target on A | target on B
+\newenvironment{qs}{%
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}>{\raggedright}p{0.8cm}>{\raggedright}p{6.6cm}>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+  & \textbf{อ่านให้ฟัง (คำต่อคำ)} & \textbf{จุดที่ถูก: ระบบ A} & \textbf{จุดที่ถูก: ระบบ B} \\ \hline}
+  {\end{tabular}\par}
+\newcommand{\q}[4]{#1 & \say{#2} & #3 & #4 \\ \hline}
+\newcommand{\steps}{%
+  เริ่ม: ดูภาพ \textbf{5 วินาที} แล้วถาม \say{หน้านี้ทำอะไร} (จดตามคำพูด) \hfill
+  ปิด: \say{มั่นใจแค่ไหน 1 ถึง 5}\par}
+
+\begin{document}
+
+{\LARGE\bfseries บทถามสำหรับผู้ทดสอบ: Researcher web app (Task 4)}\par
+{\small ใช้คู่กับ \texttt{flashcards-set1-AB.pdf} / \texttt{flashcards-set2-BA.pdf} ของ Task 4 และแบบบันทึกผลใน \texttt{main.pdf} (ภาคผนวก ก)
+\quad แผ่นนี้สำหรับผู้ทดสอบเท่านั้น ห้ามให้ผู้เข้าร่วมเห็น}
+
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+{\large\bfseries วิธีถาม (ทุกคนทำเหมือนกัน)}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0pt,topsep=2pt]
+  \item อ่านคำถาม\textbf{คำต่อคำ}ตามแผ่นนี้ ห้ามเปลี่ยนคำ ถ้าผู้เข้าร่วมไม่ได้ยิน อ่านซ้ำได้ 1 ครั้งด้วยคำเดิม
+  \item ห้ามใบ้ ห้ามชี้ ห้ามพยักหน้า ห้ามบอกว่าถูกหรือผิด จนจบทุกภาพ
+  \item ให้ผู้เข้าร่วม\textbf{ชี้หรือจิ้ม}จุดที่จะคลิกบนภาพ (ซูมดูได้ แต่จับเวลาต่อ) จับเวลาตั้งแต่อ่านคำถามจบจนชี้
+  \item รอได้\textbf{ไม่เกิน 20 วินาที} ถ้าเกิน หรือผู้เข้าร่วมบอกว่าไม่รู้ จด \textbf{``ไม่รู้''} แล้วไปข้อต่อไป
+  \item ชี้ครั้งแรกเท่านั้นที่นับ ถ้าเปลี่ยนใจ จดไว้ในบันทึกเพิ่มเติม แต่ให้คะแนนจากครั้งแรก
+  \item ข้อที่มี * ระบบใดระบบหนึ่งไม่มีจุดนั้น: ยังถามทั้งสองภาพและจดผล แต่\textbf{ไม่นับ}ในคะแนนเทียบ A/B
+\end{enumerate}}}
+
+\medskip
+\textbf{เลขภาพบนแฟลชการ์ด}\par
+\begin{tabular}{@{}ll@{}}
+ชุด 1 (เลขคี่ R01, R03, \ldots): & ภาพที่ 1--5 = ระบบ A S1--S5 \quad ภาพที่ 6--10 = ระบบ B S1--S5 \\
+ชุด 2 (เลขคู่ R02, R04, \ldots): & ภาพที่ 1--5 = ระบบ B S1--S5 \quad ภาพที่ 6--10 = ระบบ A S1--S5 \\
+\end{tabular}\par
+ถามชุดคำถามเดียวกันทั้งภาพ A และภาพ B ของ S เดียวกัน ดูจุดที่ถูกตามคอลัมน์ของระบบนั้น
+
+\cardhead{ภาพฝึก (หน้าแรกของเว็บ)}{ไม่จดคะแนน ใช้สอนวิธีตอบ}
+บอกก่อน: \say{ไม่มีถูกผิดนะครับ/คะ เราทดสอบหน้าจอ ไม่ได้ทดสอบคุณ ถ้าจะทำสิ่งนี้ จะคลิกตรงไหน}\par
+\begin{qs}
+\q{ฝ1}{จะเข้าสู่ระบบ คลิกตรงไหน}{``Log In'' มุมขวาบน}{``Log In'' มุมขวาบน หรือปุ่ม ``Log In'' กลางจอ}
+\q{ฝ2}{อยากดูกราฟข้อมูล คลิกตรงไหน}{``Dashboard'' เมนูบน}{``Dashboard'' เมนูบน}
+\end{qs}
+
+\cardhead{S1 \quad เข้าสู่ระบบ}{A = ภาพที่ 1 (ชุด 1) / 6 (ชุด 2) \quad B = ภาพที่ 6 (ชุด 1) / 1 (ชุด 2)}
+\steps
+\begin{qs}
+\q{1}{ใส่อีเมลและรหัสผ่านแล้ว ต้องทำอะไรก่อนกด Log In}{ติ๊กช่องสี่เหลี่ยมหน้า ``You have read our''}{ติ๊กช่องสี่เหลี่ยมหน้า ``You have read our''}
+\q{2}{อยากอ่านข้อตกลงการใช้งาน คลิกตรงไหน}{ลิงก์ ``Terms of Services''}{ลิงก์ ``Terms of Services''}
+\q{3}{อยากกลับไปหน้าแรกของเว็บ คลิกตรงไหน}{``Home'' มุมซ้ายบนของกล่อง}{``Home'' มุมซ้ายบนของกล่อง}
+\q{4*}{ถ้าลืมรหัสผ่าน รู้ไหมว่าต้องคลิกตรงไหน หรือทำยังไง}{หน้านี้ไม่มี (ตอบ ``ไม่มี'' หรือ ``ติดต่อผู้ดูแล'' = เข้าใจถูก)}{``Forgot password?'' ใต้ปุ่ม Log In}
+\end{qs}
+{\small หมายเหตุ: ภาพ A เป็นแนวตั้งเพราะแคปที่หน้าต่างแคบกว่า ไม่ต้องนับเป็นความต่างของระบบ}
+
+\cardhead{S2 \quad Dashboard ข้อมูลเก็บเกี่ยว}{A = ภาพที่ 2 / 7 \quad B = ภาพที่ 7 / 2}
+\steps
+\begin{qs}
+\q{1}{อยากดูกราฟแรกของปี 2025 คลิกตรงไหน}{ปุ่ม ``2025'' เหนือกราฟซ้ายบน (หรือลูกศร > ข้างชื่อกราฟ)}{เหมือน A}
+\q{2}{ไม่อยากเห็นกราฟค่าเฉลี่ย ซ่อนยังไง}{เอาติ๊ก ``Average'' ออก (แถวบนขวา)}{เหมือน A}
+\q{3}{อยากดูคำอธิบายว่ากราฟพวกนี้คืออะไร คลิกตรงไหน}{ปุ่ม ``?'' ข้าง ``Harvest Data''}{เหมือน A}
+\q{4}{อยากไปแก้แบบฟอร์มที่เกษตรกรกรอก คลิกตรงไหน}{``Form'' เมนูบน}{``Form'' เมนูบน}
+\end{qs}
+{\small หมายเหตุ: หน้านี้ของสองระบบหน้าตาเกือบเหมือนกัน คาดว่าคะแนนใกล้กัน ใช้เป็นตัวเทียบว่าผู้เข้าร่วมแต่ละคนตอบเร็วแค่ไหนเมื่อหน้าจอไม่ต่างกัน}
+
+\cardhead{S3 \quad แผนที่ หลังเลือกจังหวัด}{A = ภาพที่ 3 / 8 \quad B = ภาพที่ 8 / 3}
+\steps
+\begin{qs}
+\q{1}{อยากเปลี่ยนไปดูจังหวัดอื่น คลิกตรงไหน}{คลิกจังหวัดบนแผนที่}{ช่องค้นหาจังหวัดมุมขวาบนของแผนที่ หรือคลิกบนแผนที่}
+\q{2}{ตอนนี้กำลังดูข้อมูลจังหวัดอะไร ดูจากตรงไหน}{ชื่อจังหวัดมุมขวาบน (เหนือแผนที่)}{ชื่อจังหวัดมุมขวาบน (เหนือแผนที่)}
+\q{3}{อยากขยายแผนที่ให้ใหญ่เต็มจอ คลิกตรงไหน}{ไอคอนลูกศรสี่ทิศ มุมขวาล่างของแผนที่}{ไอคอนลูกศรสี่ทิศ มุมขวาล่างของแผนที่}
+\q{4}{อยากกลับไปดูภาพรวมทุกจังหวัด คลิกตรงไหน}{``Dashboard'' ในแถบนำทาง (Dashboard / Map) หรือเมนูบน}{เหมือน A}
+\end{qs}
+
+\cardhead{S4 \quad แก้ฟอร์ม (เปิด/ปิด, บังคับตอบ)}{A = ภาพที่ 4 / 9 \quad B = ภาพที่ 9 / 4}
+\steps
+\begin{qs}
+\q{1}{ทำให้คำถามข้อแรกไม่บังคับตอบ คลิกตรงไหน}{``Optio...'' ในแถวแรก}{``Opti...'' ในแถวแรก}
+\q{2}{ไม่อยากให้เกษตรกรเห็นคำถามข้อแรกแล้ว ปิดยังไง}{``Inactive'' ในแถวแรก}{``Inacti...'' ในแถวแรก}
+\q{3}{อยากไปแก้ฟอร์มอื่น คลิกตรงไหน}{ช่องเลือกฟอร์ม (ลูกศรลง)}{ช่องเลือกฟอร์ม (ลูกศรลง)}
+\q{4}{แก้เสร็จแล้ว จะบันทึก คลิกตรงไหน}{``Save'' ขวาล่าง}{``Save'' ขวาล่าง}
+\end{qs}
+{\small หมายเหตุ: ปุ่ม Duplicate / Full Edit / Reminder มีแค่ระบบ B ไม่ถามที่ภาพนี้ (Full Edit ถามในภาพพิเศษ)}
+
+\cardhead{S5 \quad คำตอบของเกษตรกร}{A = ภาพที่ 5 / 10 \quad B = ภาพที่ 10 / 5}
+\steps
+\begin{qs}
+\q{1}{คนแรกในตาราง เลือกฟาร์มไหน อ่านได้จากตรงไหน}{คอลัมน์ ``Answer'' แถวแรก}{คอลัมน์ ``Answer'' แถวแรก}
+\q{2}{อยากดูว่าเกษตรกรตอบคำถาม ``แปลงที่ดำเนินการ'' ว่าอะไร ดูตรงไหน}{ตารางที่สอง (ใต้ Question: แปลงที่ดำเนินการ)}{ตารางที่สอง}
+\q{3}{อยากกลับไปหน้ารายการคำตอบทั้งหมด คลิกตรงไหน}{``Form-viewer'' ในแถบนำทางด้านบน}{``Form-viewer'' ในแถบนำทางด้านบน}
+\q{4*}{ถ้าเกษตรกรกรอกผิด คุณจะแก้ตรงไหน}{หน้านี้ไม่มี (ตอบ ``แก้ไม่ได้'' = เข้าใจถูก)}{``Review \& correct'' มุมขวาบน}
+\end{qs}
+{\small หมายเหตุ ข้อ 1: ชี้คอลัมน์ Answer = ถูก แล้ว\textbf{ถามต่อ}ว่า \say{อ่านออกไหมว่าฟาร์มอะไร} จดคำพูด (ทั้งสองระบบเป็นรหัสยาว คาดว่าอ่านไม่ออก)}
+
+\cardhead{ภาพพิเศษ 1: Full Edit (ระบบ B)}{ถามหลังคำถามปิดท้าย \quad ไม่นับในคะแนนเทียบ A/B}
+\begin{qs}
+\q{F1}{ถ้าอยากเปลี่ยนข้อความคำถามข้อแรก แก้ที่ไหน}{--}{ช่อง ``Label'' ใต้ Question 1 (ฟาร์มที่ทำกิจกรรม)}
+\q{F2}{ทำให้คำถามข้อแรกไม่บังคับตอบ คลิกตรงไหน}{--}{เอาติ๊ก ``Required'' ออก}
+\q{F3}{คำว่า Handler กับ farm\_id ตรงนี้ เข้าใจไหมว่าหมายถึงอะไร}{--}{จดตามคำพูด}
+\end{qs}
+
+\cardhead{ภาพพิเศษ 2: Review \& correct (ระบบ B)}{ไม่นับในคะแนนเทียบ A/B}
+\begin{qs}
+\q{V1}{หน้านี้ทำอะไร}{--}{ตรวจและแก้คำตอบที่เกษตรกรส่งมา}
+\q{V2}{ถ้าเกษตรกรกรอกข้อ ``อธิบายรายละเอียด'' ผิด คุณจะแก้ตรงไหน}{--}{ปุ่ม ``Edit'' ท้ายแถวนั้น}
+\q{V3}{แก้เสร็จแล้ว อยากกลับไปดูคำตอบทั้งหมด คลิกตรงไหน}{--}{``Back to responses'' มุมขวาบน}
+\end{qs}
+
+\end{document}
