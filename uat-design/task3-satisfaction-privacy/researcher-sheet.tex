@@ -1,8 +1,8 @@
 % The tick sheet the RESEARCHER fills in (one per person). Same layout as the
-% farmer sheet (task3-satisfaction-privacy/farmer-sheet.tex) so results from
+% farmer sheet (farmer-sheet.tex, same folder) so results from
 % both groups look alike, but researchers read it themselves. Same question
-% numbers as survey.tex, so results copy straight across. No correct answers
-% printed here (survey.tex keeps those for the facilitator).
+% numbers as ../task4-researcher/survey.tex, so results copy straight across. No correct answers
+% printed here (../task4-researcher/survey.tex keeps those for the facilitator).
 % Build: xelatex researcher-sheet.tex (no references, one pass is enough).
 \documentclass[12pt]{article}
 \usepackage[a4paper,margin=1.6cm]{geometry}
@@ -10,6 +10,7 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{tikz}
+\usepackage{xcolor}
 \setmainfont{TH Sarabun New}[Scale=1.5]
 \XeTeXlinebreaklocale "th"
 \XeTeXlinebreakskip = 0pt plus 1pt
@@ -29,10 +30,11 @@
 
 \newenvironment{scale}[1]{%
   \renewcommand{\arraystretch}{1.45}
-  \begin{longtable}{@{}>{\raggedright}p{0.9cm}>{\raggedright}p{8.2cm}*{5}{>{\centering\arraybackslash}p{1.25cm}}@{}}
+  \begin{longtable}{@{}>{\raggedright}p{0.9cm}>{\raggedright}p{8.0cm}*{5}{>{\centering\arraybackslash}p{1.25cm}}@{}}
   \multicolumn{7}{@{}l}{\large\bfseries #1}\\[2pt]
   & & \face{1} & \face{2} & \face{3} & \face{4} & \face{5} \\[-6pt]
   & & {\small\mbox{ไม่ใช่เลย}} & {\small ไม่ค่อย} & {\small เฉยๆ} & {\small ใช่} & {\small ใช่มาก} \\
+  & & {\scriptsize\color{black!45}(1)} & {\scriptsize\color{black!45}(2)} & {\scriptsize\color{black!45}(3)} & {\scriptsize\color{black!45}(4)} & {\scriptsize\color{black!45}(5)} \\[-4pt]
   \hline
   \endhead
 }{\end{longtable}}
@@ -108,5 +110,21 @@ K5 & เกษตรกรได้รับแจ้งเมื่อนัก
 
 \medskip
 \begin{center}\large ขอบคุณมากครับ/ค่ะ\end{center}
+\bigskip
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}
+{\bfseries สำหรับผู้ทดสอบ: คิดคะแนนแบบ SUS (ผู้เข้าร่วมไม่ต้องกรอก)}\par\smallskip
+{\small ช่องที่ติ๊ก = ตัวเลขใต้หน้ายิ้ม (1)--(5) \quad ข้อที่ข้าม: ใช้ ผลรวม $\times$ 100 $\div$ (4 $\times$ จำนวนข้อที่ตอบ) แทนตัวคูณ}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llp{5.2cm}ccc@{}}
+\textbf{ส่วน} & \textbf{ข้อ} & \textbf{แต่ละข้อได้} & \textbf{รวม} & \textbf{คูณ} & \textbf{คะแนน 0--100} \\ \hline
+SUS & 1--10 & ข้อคี่: ติ๊ก $-$ 1 \quad ข้อคู่: 5 $-$ ติ๊ก & \rule{1.2cm}{0.4pt} & $\times$ 2.5 & \rule{1.4cm}{0.4pt} \\
+งานนักวิจัย & R1--R7 & ติ๊ก $-$ 1 & \rule{1.2cm}{0.4pt} & $\times$ 3.57 & \rule{1.4cm}{0.4pt} \\
+ความมั่นใจข้อมูล & D1, D2, D3, D6 & ติ๊ก $-$ 1 & \rule{1.2cm}{0.4pt} & $\times$ 6.25 & \rule{1.4cm}{0.4pt} \\
+ความเข้าใจ & K1--K5 & ตอบถูก = 1, ผิด/ไม่แน่ใจ = 0 & \rule{1.2cm}{0.4pt} & $\times$ 20 & \rule{1.4cm}{0.4pt} \\
+\end{tabular}}
+\end{minipage}}
+
+{\small D4, D5 ถามว่าระบบ\emph{ควร}มีอะไร ไม่ใช่ความพอใจ จึงไม่รวมในคะแนน ให้นับแยกว่ากี่คนติ๊ก (4)--(5)}
+
 
 \end{document}

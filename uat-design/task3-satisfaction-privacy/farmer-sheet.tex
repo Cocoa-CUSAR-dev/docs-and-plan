@@ -2,6 +2,8 @@
 % row, faces in the header so the 1-5 scale needs no reading. The facilitator
 % still reads each question aloud (see main.tex); this sheet only records the
 % answer. Same question numbers as main.tex, so results copy straight across.
+% Part 1 is the all-positive SUS (Sauro & Lewis 2011): every item is
+% scored tick - 1, no reversed items, so older farmers can't trip on them.
 % No correct answers printed here (main.tex keeps those for the facilitator).
 % Build: xelatex farmer-sheet.tex (twice is not needed: no references).
 \documentclass[12pt]{article}
@@ -10,6 +12,7 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{tikz}
+\usepackage{xcolor}
 \setmainfont{TH Sarabun New}[Scale=1.6]
 \XeTeXlinebreaklocale "th"
 \XeTeXlinebreakskip = 0pt plus 1pt
@@ -35,6 +38,7 @@
   \multicolumn{7}{@{}l}{\Large\bfseries #1}\\[2pt]
   & & \face{1} & \face{2} & \face{3} & \face{4} & \face{5} \\[-6pt]
   & & {\small\mbox{ไม่ใช่เลย}} & {\small ไม่ค่อย} & {\small เฉยๆ} & {\small ใช่} & {\small ใช่มาก} \\
+  & & {\scriptsize\color{black!45}(1)} & {\scriptsize\color{black!45}(2)} & {\scriptsize\color{black!45}(3)} & {\scriptsize\color{black!45}(4)} & {\scriptsize\color{black!45}(5)} \\[-4pt]
   \hline
   \endhead
 }{\end{longtable}}
@@ -50,15 +54,15 @@
 \medskip
 \begin{scale}{ส่วนที่ 1: การใช้งานผ่าน LINE}
 \q{1}{ฉันคิดว่าจะใช้ระบบนี้บ่อย ๆ}
-\q{2}{ระบบนี้ยุ่งยากเกินความจำเป็น}
+\q{2}{ระบบนี้เรียบง่าย ไม่ยุ่งยาก}
 \q{3}{ระบบนี้ใช้งานง่าย}
-\q{4}{ฉันต้องมีคนช่วยถึงจะใช้ระบบนี้ได้}
+\q{4}{ฉันใช้ระบบนี้เองได้ ไม่ต้องมีคนช่วย}
 \q{5}{ส่วนต่าง ๆ ของระบบทำงานเข้ากันได้ดี}
-\q{6}{ระบบนี้มีหลายอย่างที่ไม่สอดคล้องกัน}
+\q{6}{ทุกส่วนของระบบใช้งานแบบเดียวกัน ไม่สับสน}
 \q{7}{คนส่วนใหญ่น่าจะเรียนรู้วิธีใช้ได้เร็ว}
-\q{8}{ระบบนี้ใช้งานลำบาก}
+\q{8}{ใช้แล้วเข้าใจได้เองว่าต้องทำอะไรต่อ}
 \q{9}{ฉันรู้สึกมั่นใจตอนใช้ระบบนี้}
-\q{10}{ต้องเรียนรู้หลายอย่างก่อนจะใช้ได้}
+\q{10}{ใช้ได้เลย ไม่ต้องเรียนรู้อะไรใหม่มาก}
 \end{scale}
 
 \newpage
@@ -105,7 +109,21 @@ K5 & ใส่รหัสผ่านผิดหลายครั้ง ร�
 \bx\ กลัวถูกอ่านแชต \qquad \bx\ กลัวข้อมูลรั่ว \qquad \bx\ กลัวมิจฉาชีพ\par\smallskip
 \bx\ ไม่เข้าใจว่าผูกแล้วเกิดอะไร \qquad \bx\ อื่น ๆ \rule{4cm}{0.5pt}
 
-\vfill
+\medskip
 \begin{center}\Large ขอบคุณมากครับ/ค่ะ\end{center}
+\vfill
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}
+{\bfseries สำหรับผู้ทดสอบ: คิดคะแนนแบบ SUS (ผู้เข้าร่วมไม่ต้องกรอก)}\par\smallskip
+{\small ช่องที่ติ๊ก = ตัวเลขใต้หน้ายิ้ม (1)--(5) \quad ข้อที่ข้าม: ใช้ ผลรวม $\times$ 100 $\div$ (4 $\times$ จำนวนข้อที่ตอบ) แทนตัวคูณ}\par\smallskip
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llp{5.2cm}ccc@{}}
+\textbf{ส่วน} & \textbf{ข้อ} & \textbf{แต่ละข้อได้} & \textbf{รวม} & \textbf{คูณ} & \textbf{คะแนน 0--100} \\ \hline
+SUS & 1--10 & ติ๊ก $-$ 1 ทุกข้อ (ฉบับบวกทุกข้อ) & \rule{1.2cm}{0.4pt} & $\times$ 2.5 & \rule{1.4cm}{0.4pt} \\
+บอตและฟอร์ม & B1--B7 & ติ๊ก $-$ 1 & \rule{1.2cm}{0.4pt} & $\times$ 3.57 & \rule{1.4cm}{0.4pt} \\
+ความมั่นใจข้อมูล & P1--P7 & ติ๊ก $-$ 1 & \rule{1.2cm}{0.4pt} & $\times$ 3.57 & \rule{1.4cm}{0.4pt} \\
+ความเข้าใจ & K1--K5 & ตอบถูก = 1, ผิด/ไม่แน่ใจ = 0 & \rule{1.2cm}{0.4pt} & $\times$ 20 & \rule{1.4cm}{0.4pt} \\
+\end{tabular}}
+\end{minipage}}
+
 
 \end{document}
